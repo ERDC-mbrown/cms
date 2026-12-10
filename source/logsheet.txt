@@ -1,3 +1,6 @@
+== Version 5.5.0.1 (12/10/2026) ==
+* Bug fix: A stand-alone CMS-Wave run (wave model only, not steered by CMS-Flow) never finished when the input spectrum file ran out of spectra. The last spectrum was read and run again endlessly, and the Sim.wav file kept growing. In a stand-alone run each spectrum is now run once and the simulation then ends. The last spectrum is used again only in steering mode, until the flow model is complete.
+
 == Version 5.5.0 (12/03/2026) ==
 * Bug fix for Hardbottom checks when Rubble Mound cells specified and fix garbled output in status.
 * Statistics: Fixed several problems with the statistics results. WSE_Min and WSE_Max are initialized correctly (minimum started at zero and maximum could not be negative), WSE_Min_Time is set per cell, and cells that are never wet are written as zero. WSE_Avg, Current_Residual, Flow_Curvature, the average normalized residuals, the average salinity and the mean wave height and period are averaged over the wet steps in each cell. Sediment and wave statistics are finalized for cells that are dry at the end of the period, and sediment net and gross transport are averaged over the number of time steps. Froude_Max_X/Y and the dudx_Max, dudy_Max, dvdx_Max and dvdy_Max datasets use magnitudes. Salinity statistics no longer include dry cells. Corrected the units written for several datasets.
