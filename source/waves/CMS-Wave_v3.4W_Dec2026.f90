@@ -1709,8 +1709,10 @@ Subroutine CMS_Wave_inline !(noptset,nsteer)     !Wu
           go to 1665
 
 1664      continue
-          !End of the input spectrum file. The last spectrum is used again. The file is rewound and
-          !repositioned at the last spectrum, since reading again after the end of file is not allowed.
+          !End of the input spectrum file. When steered by CMS-Flow, the last spectrum is used again until the
+          !flow model is complete. The file is rewound and repositioned at the last spectrum, since reading again
+          !after the end of file is not allowed. A stand-alone wave run uses each spectrum once and then ends.
+          if(noptset.ne.3) go to 420        !Stand-alone run, no more spectra
           if(nspecread.lt.1) go to 420      !No spectrum was ever read
           neofhit = neofhit + 1
           if(neofhit.eq.1) then

@@ -1,6 +1,13 @@
 What's New
 ==========
 
+v5.5.0.1 (10 December 2026)
+---------------------------
+
+Changes
+^^^^^^^
+* Bug fix: A stand-alone CMS-Wave run (wave model only, not steered by CMS-Flow) never finished when the input spectrum file ran out of spectra. The last spectrum was read and run again endlessly, and the Sim.wav file kept growing. In a stand-alone run each spectrum is now run once and the simulation then ends. The last spectrum is used again only in steering mode, until the flow model is complete.
+
 v5.5.0 (03 December 2026)
 -------------------------
 
